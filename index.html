@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Giảng: Tâm Rong Ruổi</title>
+    <style>
+        /* CSS Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Ảnh nền cánh đồng bát ngát */
+            background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .book-container {
+            background: rgba(255, 255, 255, 0.85); /* Nền trắng hơi trong suốt */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+            backdrop-filter: blur(5px); /* Làm mờ nhẹ nền phía sau */
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .page-viewer {
+            position: relative;
+            min-height: 300px; /* Chiều cao tối thiểu để không bị giật trang */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page-viewer img {
+            max-width: 100%;
+            max-height: 65vh; /* Chiều cao tối đa so với màn hình */
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: opacity 0.4s ease-in-out; /* Hiệu ứng chuyển trang mượt mà */
+            opacity: 1;
+        }
+
+        .controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            background-color: #27ae60;
+            color: white;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #2ecc71;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+        }
+
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .page-indicator {
+            font-size: 18px;
+            font-weight: bold;
+            color: #34495e;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book-container">
+        <h1>Tâm Rong Ruổi</h1>
+        
+        <div class="page-viewer">
+            <img id="pageImage" src="anh1.jpg" alt="Trang 1" />
+        </div>
+
+        <div class="controls">
+            <button id="prevBtn" onclick="prevPage()">&#10094; Trang Trước</button>
+            <span class="page-indicator" id="pageIndicator">1 / 26</span>
+            <button id="nextBtn" onclick="nextPage()">Trang Tiếp &#10095;</button>
+        </div>
+    </div>
+
+    <script>
+        const totalPages = 26; // Tổng số ảnh của bạn
+        let currentPage = 1;   // Bắt đầu từ trang 1
+
+        const imgElement = document.getElementById('pageImage');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const pageIndicator = document.getElementById('pageIndicator');
+
+        function updatePage() {
+            // Hiệu ứng làm mờ đi
+            imgElement.style.opacity = 0;
+            
+            // Đợi một chút rồi đổi src và làm rõ lại
+            setTimeout(() => {
+                // Đường dẫn tên file là anh1.jpg, anh2.jpg...
+                imgElement.src = `anh${currentPage}.jpg`;
+                imgElement.alt = `Tâm Rong Ruổi - Trang ${currentPage}`;
+                
+                // Khi ảnh mới đã load xong thì hiện lên lại
+                imgElement.onload = () => {
+                    imgElement.style.opacity = 1;
+                };
+            }, 300); // 300ms tương đương với thời gian CSS transition
+
+            // Cập nhật số trang hiển thị
+            pageIndicator.innerText = `${currentPage} / ${totalPages}`;
+
+            // Vô hiệu hóa nút nếu đang ở trang đầu hoặc trang cuối
+            prevBtn.disabled = (currentPage === 1);
+            nextBtn.disabled = (currentPage === totalPages);
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePage();
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                updatePage();
+            }
+        }
+
+        // Chạy hàm update lần đầu khi trang vừa load xong
+        window.onload = updatePage;
+    </script>
+</body>
+</html>
